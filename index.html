@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="format-detection" content="telephone=no">
+  <title>how to pay nongwa</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-main: #f7ecee;
+      --bg-soft: #fdf7f8;
+      --card-surface: #ffffff;
+      --inner-panel: #fbf2f4;
+      --border-pastel: #ebd8dd;
+      --accent-blush: #f3d7df;
+      --accent-mint: #dff2ec;
+      --accent-cream: #fff4dc;
+      --ink-main: #4c3f45;
+      --ink-muted: #847079;
+      --shadow-pastel: 0 8px 24px rgba(196, 152, 166, 0.16);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Quicksand', 'Mitr', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: linear-gradient(180deg, #f8eef0 0%, #f4ecee 55%, #f8eef0 100%);
+      color: var(--ink-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .float-overlay-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+      overflow: hidden;
+    }
+
+    .sparkle-orb {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: floatGlow var(--dur, 6.5s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .orb-1 {
+      width: 22px;
+      height: 22px;
+      top: 10%;
+      left: 6%;
+      background: radial-gradient(circle at 30% 30%, #ffffff 0%, #f3cbd7 65%, rgba(243, 203, 215, 0.2) 100%);
+      box-shadow: 0 0 18px 4px rgba(243, 203, 215, 0.72), inset 0 0 6px #ffffff;
+      --dur: 6s;
+      --delay: 0s;
+    }
+
+    .orb-2 {
+      width: 15px;
+      height: 15px;
+      top: 19%;
+      right: 7%;
+      background: radial-gradient(circle at 30% 30%, #ffffff 0%, #f6dce4 65%, rgba(246, 220, 228, 0.2) 100%);
+      box-shadow: 0 0 16px 4px rgba(242, 206, 217, 0.78), inset 0 0 5px #ffffff;
+      --dur: 5.2s;
+      --delay: -1.3s;
+    }
+
+    .orb-3 {
+      width: 26px;
+      height: 26px;
+      top: 41%;
+      right: 5%;
+      background: radial-gradient(circle at 30% 30%, #ffffff 0%, #ffe8c2 65%, rgba(255, 232, 194, 0.2) 100%);
+      box-shadow: 0 0 20px 5px rgba(250, 222, 182, 0.75), inset 0 0 7px #ffffff;
+      --dur: 7.4s;
+      --delay: -2.4s;
+    }
+
+    .orb-4 {
+      width: 18px;
+      height: 18px;
+      top: 56%;
+      left: 5%;
+      background: radial-gradient(circle at 30% 30%, #ffffff 0%, #f2c2d1 65%, rgba(242, 194, 209, 0.2) 100%);
+      box-shadow: 0 0 17px 4px rgba(242, 194, 209, 0.75), inset 0 0 6px #ffffff;
+      --dur: 6.6s;
+      --delay: -3.1s;
+    }
+
+    .orb-5 {
+      width: 14px;
+      height: 14px;
+      top: 74%;
+      right: 8%;
+      background: radial-gradient(circle at 30% 30%, #ffffff 0%, #f7e3e9 65%, rgba(247, 227, 233, 0.2) 100%);
+      box-shadow: 0 0 16px 4px rgba(240, 198, 211, 0.78), inset 0 0 5px #ffffff;
+      --dur: 5.6s;
+      --delay: -0.9s;
+    }
+
+    .orb-6 {
+      width: 20px;
+      height: 20px;
+      top: 85%;
+      left: 9%;
+      background: radial-gradient(circle at 30% 30%, #ffffff 0%, #f4ceda 65%, rgba(244, 206, 218, 0.2) 100%);
+      box-shadow: 0 0 18px 4px rgba(244, 206, 218, 0.75), inset 0 0 6px #ffffff;
+      --dur: 6.9s;
+      --delay: -3.8s;
+    }
+
+    @keyframes floatGlow {
+      0%, 100% {
+        transform: translateY(0px) scale(0.94);
+        opacity: 0.72;
+      }
+      50% {
+        transform: translateY(-14px) scale(1.14);
+        opacity: 1;
+      }
+    }
+
+    .page-wrap {
+      position: relative;
+      z-index: 5;
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 16px 14px 56px;
+    }
+
+    .outer-card {
+      background-color: var(--card-surface);
+      border: 2px solid var(--border-pastel);
+      border-radius: 26px;
+      padding: 16px;
+      box-shadow: var(--shadow-pastel);
+      margin-bottom: 14px;
+    }
+
+    .profile-card {
+      text-align: center;
+      padding-bottom: 20px;
+    }
+
+    .banner-photo {
+      width: 100%;
+      height: 138px;
+      object-fit: cover;
+      border-radius: 18px;
+      display: block;
+      margin-bottom: -44px;
+      border: 2px solid var(--card-surface);
+      background-color: var(--bg-soft);
+    }
+
+    .avatar-photo {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3.5px solid var(--card-surface);
+      background-color: var(--bg-soft);
+      position: relative;
+      z-index: 2;
+      box-shadow: var(--shadow-pastel);
+    }
+
+    .shop-name {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink-main);
+      margin-top: 10px;
+    }
+
+    .music-toggle {
+      margin-top: 12px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-pastel);
+      background-color: var(--accent-cream);
+      color: var(--ink-main);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pay-heading {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-main);
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .pay-outer-box {
+      background-color: var(--inner-panel);
+      border: 1.5px solid var(--border-pastel);
+      border-radius: 20px;
+      padding: 14px;
+    }
+
+    .pay-grid-two {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .method-tile {
+      background-color: var(--card-surface);
+      border: 2px solid var(--border-pastel);
+      border-radius: 22px;
+      padding: 16px 10px;
+      min-height: 126px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(196, 152, 166, 0.12);
+      transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .method-tile:active {
+      transform: scale(0.97);
+    }
+
+    .method-tile.active {
+      background-color: var(--accent-mint);
+      border-color: #a8d8c9;
+    }
+
+    .method-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      background-color: var(--bg-soft);
+      border: 1.5px solid var(--border-pastel);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-main);
+    }
+
+    .method-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .method-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-main);
+      text-align: center;
+    }
+
+    .qr-display-area {
+      margin-top: 14px;
+      display: none;
+    }
+
+    .qr-display-area.show {
+      display: block;
+    }
+
+    .account-detail-card {
+      background-color: var(--card-surface);
+      border: 1.5px solid var(--border-pastel);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .account-info-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-main);
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    .copy-action-btn {
+      padding: 7px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-pastel);
+      background-color: var(--accent-cream);
+      color: var(--ink-main);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .note-box-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink-main);
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .note-box-inner {
+      background-color: var(--inner-panel);
+      border: 1.5px solid var(--border-pastel);
+      border-radius: 20px;
+      padding: 16px 14px;
+      text-align: center;
+    }
+
+    .decorated-note-box {
+      background-color: var(--card-surface);
+      border: 1.5px solid var(--border-pastel);
+      border-radius: 18px;
+      padding: 16px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-main);
+      line-height: 1.9;
+      white-space: pre-line;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .copy-note-card {
+      background-color: var(--card-surface);
+      border: 1.5px solid var(--border-pastel);
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .copy-note-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-main);
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sparkle-orb {
+        animation: none;
+        opacity: 0.7;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="float-overlay-layer" aria-hidden="true">
+    <span class="sparkle-orb orb-1"></span>
+    <span class="sparkle-orb orb-2"></span>
+    <span class="sparkle-orb orb-3"></span>
+    <span class="sparkle-orb orb-4"></span>
+    <span class="sparkle-orb orb-5"></span>
+    <span class="sparkle-orb orb-6"></span>
+  </div>
+
+  <audio
+    id="bgMusic"
+    loop
+    preload="auto"
+    src="https://files.catbox.moe/pot96a.mp3"
+  ></audio>
+
+  <div class="page-wrap">
+    <!-- ส่วนโปรไฟล์ร้าน -->
+    <div class="outer-card profile-card">
+      <img
+        class="banner-photo"
+        src="https://files.catbox.moe/b0y22y.gif"
+        alt="how to pay nongwa banner"
+      >
+      <img
+        class="avatar-photo"
+        src="https://files.catbox.moe/vps7f3.jpeg"
+        alt="how to pay nongwa profile"
+      >
+      <div class="shop-name">how to pay nongwa</div>
+      <button type="button" class="music-toggle" id="musicBtn" onclick="toggleMusic(event)">play music</button>
+    </div>
+
+    <!-- ช่องทางการชำระเงิน 2 ช่อง -->
+    <div class="outer-card">
+      <div class="pay-heading">ช่องทางการชำระเงิน</div>
+
+      <div class="pay-outer-box">
+        <div class="pay-grid-two">
+          <button type="button" class="method-tile" id="btnBank" onclick="selectPayment('bank')">
+            <div class="method-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 10h18"></path>
+                <path d="M12 3L2 9h20L12 3z"></path>
+                <path d="M5 10v8"></path>
+                <path d="M9.5 10v8"></path>
+                <path d="M14.5 10v8"></path>
+                <path d="M19 10v8"></path>
+                <path d="M2 18h20"></path>
+                <path d="M2 21h20"></path>
+              </svg>
+            </div>
+            <span class="method-label">ธนาคาร</span>
+          </button>
+
+          <button type="button" class="method-tile" id="btnWallet" onclick="selectPayment('wallet')">
+            <div class="method-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"></path>
+                <path d="M16 3H5a2 2 0 0 0-2 2v2"></path>
+                <circle cx="17" cy="13.5" r="1.2" fill="currentColor"></circle>
+              </svg>
+            </div>
+            <span class="method-label">วอเลต</span>
+          </button>
+        </div>
+
+        <div class="qr-display-area" id="accountDisplayArea">
+          <div class="account-detail-card">
+            <div class="account-info-text" id="selectedAccountText"></div>
+            <button type="button" class="copy-action-btn" id="copyAccountBtn" onclick="copyAccountNumber(event)">คัดลอก</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- กล่องข้อความโน้ตสลิป -->
+    <div class="outer-card">
+      <div class="note-box-title">โน้ตสลิป</div>
+      <div class="note-box-inner">
+        <div class="decorated-note-box">𓈒 ּ༷♡ׅ ཾ𐄙    ݂    ༷  ݁not⒠𓈒 ݂slip༷݁
+
+:𓈒݂⠀༷ ݁id line : @905zndsr
+
+݁หาก݂ลืม𓈒݁โน๊ต݂       ༷   ݁    𓏸𓈒ཾּ♡ּ༷ׅ֯𓊪
+𓈒݂โอนให݁ม่༷݂ 0.01 ݁
+            ⠀⠀݂พร้อม݁โน๊ต𓈒݁สลิป༷݂
+ּ𓂂ཾׅ♡𓏸༷𓈒ཾ      ⠀𓈒ข݁อบ݂༷คุณ݁ค่ะ݂</div>
+
+        <div class="copy-note-card">
+          <div class="copy-note-text">โน๊ตสลิป : id line : @905zndsr</div>
+          <button type="button" class="copy-action-btn" id="copyNoteBtn" onclick="copySlipNote(event)">คัดลอก</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SLIP_NOTE_COPY_VALUE = "id line : @905zndsr";
+
+    const PAYMENT_OPTIONS = {
+      bank: {
+        displayLabel: "kasikorn 192-111-9751",
+        copyNumber: "1921119751"
+      },
+      wallet: {
+        displayLabel: "wallet 083-910-6388",
+        copyNumber: "0839106388"
+      }
+    };
+
+    let activeCopyNumber = "";
+
+    const audioEl = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+    let musicStarted = false;
+
+    function refreshMusicButton() {
+      musicBtn.textContent = audioEl.paused ? "play music" : "playing music";
+    }
+
+    function startMusicOnTouch() {
+      if (!audioEl) return;
+      if (audioEl.paused) {
+        audioEl.play().then(() => {
+          musicStarted = true;
+          refreshMusicButton();
+        }).catch(() => {});
+      } else {
+        musicStarted = true;
+        refreshMusicButton();
+      }
+    }
+
+    function toggleMusic(event) {
+      if (event) event.stopPropagation();
+      if (audioEl.paused) {
+        audioEl.play().then(() => {
+          musicStarted = true;
+          refreshMusicButton();
+        }).catch(() => {});
+      } else {
+        audioEl.pause();
+        refreshMusicButton();
+      }
+    }
+
+    ["pointerdown", "touchstart", "click", "scroll", "keydown"].forEach(evName => {
+      document.addEventListener(evName, () => {
+        if (!musicStarted) {
+          startMusicOnTouch();
+        }
+      }, { passive: true });
+    });
+
+    function selectPayment(type) {
+      const info = PAYMENT_OPTIONS[type];
+      if (!info) return;
+
+      document.getElementById("btnBank").classList.toggle("active", type === "bank");
+      document.getElementById("btnWallet").classList.toggle("active", type === "wallet");
+
+      activeCopyNumber = info.copyNumber;
+      document.getElementById("selectedAccountText").textContent = info.displayLabel;
+
+      const copyAccBtn = document.getElementById("copyAccountBtn");
+      if (copyAccBtn) copyAccBtn.textContent = "คัดลอก";
+
+      document.getElementById("accountDisplayArea").classList.add("show");
+    }
+
+    function writeClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => fallbackCopyText(text));
+      } else {
+        fallbackCopyText(text);
+      }
+    }
+
+    function copyAccountNumber(event) {
+      if (event) event.stopPropagation();
+      if (!activeCopyNumber) return;
+      writeClipboard(activeCopyNumber);
+
+      const btn = document.getElementById("copyAccountBtn");
+      if (btn) {
+        btn.textContent = "คัดลอกแล้ว";
+        setTimeout(() => {
+          btn.textContent = "คัดลอก";
+        }, 1200);
+      }
+    }
+
+    function copySlipNote(event) {
+      if (event) event.stopPropagation();
+      writeClipboard(SLIP_NOTE_COPY_VALUE);
+
+      const btn = document.getElementById("copyNoteBtn");
+      if (btn) {
+        btn.textContent = "คัดลอกแล้ว";
+        setTimeout(() => {
+          btn.textContent = "คัดลอก";
+        }, 1200);
+      }
+    }
+
+    function fallbackCopyText(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand("copy");
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  </script>
+</body>
+</html>
