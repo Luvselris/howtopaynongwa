@@ -282,6 +282,33 @@
       border: 1.5px solid var(--border-pastel);
       border-radius: 18px;
       padding: 14px;
+    }
+
+    .account-recipient-header {
+      text-align: center;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1.5px dashed var(--border-pastel);
+    }
+
+    .account-recipient-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink-main);
+      margin-bottom: 10px;
+    }
+
+    .account-recipient-img {
+      width: 100%;
+      max-width: 250px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-pastel);
+    }
+
+    .account-copy-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -436,8 +463,18 @@
 
         <div class="qr-display-area" id="accountDisplayArea">
           <div class="account-detail-card">
-            <div class="account-info-text" id="selectedAccountText"></div>
-            <button type="button" class="copy-action-btn" id="copyAccountBtn" onclick="copyAccountNumber(event)">คัดลอก</button>
+            <div class="account-recipient-header">
+              <div class="account-recipient-name">Name : ปรียาภัทร</div>
+              <img
+                class="account-recipient-img"
+                src="https://files.catbox.moe/6iqumo.jpeg"
+                alt="Name : ปรียาภัทร"
+              >
+            </div>
+            <div class="account-copy-row">
+              <div class="account-info-text" id="selectedAccountText"></div>
+              <button type="button" class="copy-action-btn" id="copyAccountBtn" onclick="copyAccountNumber(event)">คัดลอก</button>
+            </div>
           </div>
         </div>
       </div>
@@ -447,11 +484,11 @@
     <div class="outer-card">
       <div class="note-box-title">โน้ตสลิป</div>
       <div class="note-box-inner">
-        <div class="decorated-note-box">𓈒 ּ༷♡ׅ ཾ𐄙    ݂    ༷  ݁not⒠𓈒 ݂slip༷݁
+        <div class="decorated-note-box">𓈒 ּ༷♡ׅ ཾ𐄙    ݂    ༷  ݁not⒠𓈒 ݂slip༷݁
 
 :𓈒݂⠀༷ ݁id line : @905zndsr
 
-݁หาก݂ลืม𓈒݁โน๊ต݂       ༷   ݁    𓏸𓈒ཾּ♡ּ༷ׅ֯𓊪
+݁หาก݂ลืม𓈒݁โน๊ต݂       ༷   ݁    𓏸𓈒ཾּ♡ּ༷ׅ֯𓊪
 𓈒݂โอนให݁ม่༷݂ 0.01 ݁
             ⠀⠀݂พร้อม݁โน๊ต𓈒݁สลิป༷݂
 ּ𓂂ཾׅ♡𓏸༷𓈒ཾ      ⠀𓈒ข݁อบ݂༷คุณ݁ค่ะ݂</div>
