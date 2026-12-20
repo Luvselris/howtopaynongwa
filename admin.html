@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin ♡ how to pay nongwa</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+  <style>
+    :root {
+      --bg-main: #f7ecee;
+      --bg-soft: #fdf7f8;
+      --card-surface: #ffffff;
+      --inner-panel: #fbf2f4;
+      --border-pastel: #ebd8dd;
+      --accent-blush: #f3d7df;
+      --accent-mint: #dff2ec;
+      --accent-cream: #fff4dc;
+      --ink-main: #4c3f45;
+      --ink-muted: #847079;
+      --shadow-pastel: 0 8px 24px rgba(196, 152, 166, 0.16);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Quicksand', 'Mitr', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #f8eef0 0%, #f4ecee 55%, #f8eef0 100%);
+      color: var(--ink-main);
+      min-height: 100vh;
+      padding: 20px 14px 80px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .card {
+      background: var(--card-surface);
+      border: 2px solid var(--border-pastel);
+      border-radius: 26px;
+      padding: 18px 16px;
+      box-shadow: var(--shadow-pastel);
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink-main);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 5px;
+    }
+
+    .input-box, .textarea-box {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 15px;
+      border: 1.5px solid var(--border-pastel);
+      background: var(--bg-soft);
+      color: var(--ink-main);
+      font-size: 13.5px;
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    .input-box:focus, .textarea-box:focus {
+      background: #ffffff;
+      border-color: #d8a9b7;
+    }
+
+    .textarea-box {
+      min-height: 150px;
+      resize: vertical;
+      line-height: 1.65;
+    }
+
+    .upload-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+      padding: 12px;
+      border-radius: 18px;
+      background: var(--inner-panel);
+      border: 1.5px solid var(--border-pastel);
+    }
+
+    .preview-thumb {
+      width: 78px;
+      height: 78px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1.5px solid var(--border-pastel);
+      background: #ffffff;
+    }
+
+    .sub-card {
+      background: var(--inner-panel);
+      border: 1.5px solid var(--border-pastel);
+      border-radius: 18px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .btn-main {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 999px;
+      border: 1.5px solid #d8a9b7;
+      background: var(--accent-blush);
+      color: var(--ink-main);
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-pastel);
+    }
+
+    .btn-main:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-small {
+      background: var(--accent-cream);
+      border: 1.5px solid var(--border-pastel);
+      color: var(--ink-main);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-del {
+      background: #ffffff;
+      border: 1px solid #d8a9b7;
+      color: var(--ink-main);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .status-note {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-top: 10px;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card" id="loginCard">
+      <h2 style="text-align:center; margin-bottom:16px;">Admin Login ♡ nongwa</h2>
+      <form onsubmit="handleLogin(event)">
+        <label class="field-label">อีเมล</label>
+        <input type="email" id="loginEmail" class="input-box" placeholder="nongwarakjeno@gmail.com" required>
+
+        <label class="field-label">รหัสผ่าน</label>
+        <input type="password" id="loginPass" class="input-box" placeholder="••••••••" required>
+
+        <button type="submit" class="btn-main">เข้าสู่ระบบ ♡</button>
+        <p id="loginErr" style="color:#a34b64; font-size:12px; text-align:center; margin-top:10px; display:none;">อีเมลหรือรหัสผ่านไม่ถูกต้องค่ะ</p>
+      </form>
+    </div>
+
+    <div id="adminDashboard" class="hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px;">
+        <div style="font-size:18px; font-weight:700;">Dashboard ♡ nongwa</div>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn-small" onclick="resetDefaults()">รีเซ็ตค่าเดิม</button>
+          <button type="button" class="btn-small" onclick="handleLogout()">ออกระบบ</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>1. โปรไฟล์ &amp; เพลง</span></div>
+        <label class="field-label">ชื่อหน้า / ชื่อร้าน</label>
+        <input type="text" id="shopNameInput" class="input-box">
+
+        <label class="field-label">ลิงก์เพลง (.mp3)</label>
+        <input type="url" id="musicUrlInput" class="input-box">
+
+        <div class="upload-row">
+          <label class="field-label" style="margin:0;">แบนเนอร์ (อัปโหลดหรือวางลิงก์)</label>
+          <input type="file" accept="image/*" onchange="onPickImage(event, 'bannerImg')">
+          <input type="text" id="bannerImgInput" class="input-box" style="margin:0;" oninput="onUrlInput('bannerImg', this.value)">
+          <img id="prev_bannerImg" class="preview-thumb" src="" alt="">
+        </div>
+
+        <div class="upload-row">
+          <label class="field-label" style="margin:0;">รูปโปรไฟล์ (อัปโหลดหรือวางลิงก์)</label>
+          <input type="file" accept="image/*" onchange="onPickImage(event, 'profileImg')">
+          <input type="text" id="profileImgInput" class="input-box" style="margin:0;" oninput="onUrlInput('profileImg', this.value)">
+          <img id="prev_profileImg" class="preview-thumb" src="" alt="">
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>2. กล่องชื่อผู้รับ &amp; รูปภาพ</span></div>
+        <label class="field-label">หัวข้อผู้รับ</label>
+        <input type="text" id="recipientTitleInput" class="input-box">
+
+        <div class="upload-row" style="margin-bottom:0;">
+          <label class="field-label" style="margin:0;">รูปภาพในกล่องผู้รับ (อัปโหลดหรือวางลิงก์)</label>
+          <input type="file" accept="image/*" onchange="onPickImage(event, 'recipientImg')">
+          <input type="text" id="recipientImgInput" class="input-box" style="margin:0;" oninput="onUrlInput('recipientImg', this.value)">
+          <img id="prev_recipientImg" class="preview-thumb" src="" alt="">
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>3. ช่องทางการชำระเงิน</span>
+          <button type="button" class="btn-small" onclick="addPaymentOption()">+ เพิ่มช่องทาง</button>
+        </div>
+        <label class="field-label">หัวข้อหมวดชำระเงิน</label>
+        <input type="text" id="paymentHeadingInput" class="input-box">
+        <div id="paymentsEditor"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>4. โน้ตสลิป</span></div>
+        <label class="field-label">หัวข้อกล่องโน้ต</label>
+        <input type="text" id="noteTitleInput" class="input-box">
+
+        <label class="field-label">ข้อความโน้ตสลิป (ตกแต่ง)</label>
+        <textarea id="decoratedNoteInput" class="textarea-box"></textarea>
+
+        <label class="field-label">ข้อความแถบคัดลอก</label>
+        <input type="text" id="copyNoteLabelInput" class="input-box">
+
+        <label class="field-label">ค่าที่จะคัดลอกจริงเมื่อกดปุ่ม</label>
+        <input type="text" id="copyNoteValueInput" class="input-box" style="margin-bottom:0;">
+      </div>
+
+      <button type="button" class="btn-main" id="saveBtn" onclick="saveAll()">บันทึกข้อมูลทั้งหมด ♡</button>
+      <div class="status-note" id="statusNote"></div>
+    </div>
+  </div>
+
+  <script>
+    const AUTH_EMAIL = "nongwarakjeno@gmail.com";
+    const AUTH_PASS = "16112009";
+    const STORAGE_KEY = "nongwa_pay_config_v1";
+    const DB_COLLECTION = "nongwa_pay_config_v1";
+
+    const DEFAULT_DECORATED_NOTE = `𓈒 ּ༷♡ׅ ཾ𐄙    ݂    ༷  ݁not⒠𓈒 ݂slip༷݁
+
+:𓈒݂⠀༷ ݁id line : @905zndsr
+
+݁หาก݂ลืม𓈒݁โน๊ต݂       ༷   ݁    𓏸𓈒ཾּ♡ּ༷ׅ֯𓊪
+𓈒݂โอนให݁ม่༷݂ 0.01 ݁
+            ⠀⠀݂พร้อม݁โน๊ต𓈒݁สลิป༷݂
+ּ𓂂ཾׅ♡𓏸༷𓈒ཾ      ⠀𓈒ข݁อบ݂༷คุณ݁ค่ะ݂`;
+
+    const DEFAULTS = {
+      shopName: "how to pay nongwa",
+      musicUrl: "https://files.catbox.moe/pot96a.mp3",
+      bannerImg: "https://files.catbox.moe/b0y22y.gif",
+      profileImg: "https://files.catbox.moe/vps7f3.jpeg",
+      recipientTitle: "Name : ปรียาภัทร",
+      recipientImg: "https://files.catbox.moe/6iqumo.jpeg",
+      paymentHeading: "ช่องทางการชำระเงิน",
+      payments: [
+        {
+          id: "bank",
+          label: "ธนาคาร",
+          type: "bank",
+          displayLabel: "kasikorn 192-111-9751",
+          copyNumber: "1921119751"
+        },
+        {
+          id: "wallet",
+          label: "วอเลต",
+          type: "wallet",
+          displayLabel: "wallet 083-910-6388",
+          copyNumber: "0839106388"
+        }
+      ],
+      noteTitle: "โน้ตสลิป",
+      decoratedNote: DEFAULT_DECORATED_NOTE,
+      copyNoteLabel: "โน๊ตสลิป : id line : @905zndsr",
+      copyNoteValue: "id line : @905zndsr"
+    };
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCpAGDSy1NRgmLV_g7qJrCpwOhU9MrfQyY",
+      authDomain: "benefitie.firebaseapp.com",
+      projectId: "benefitie",
+      storageBucket: "benefitie.firebasestorage.app",
+      messagingSenderId: "270365672215",
+      appId: "1:270365672215:web:230d1491091e26ce83ed52"
+    };
+
+    let db = null;
+    try {
+      if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+      db = firebase.firestore();
+    } catch (e) {}
+
+    const IMAGE_KEYS = ["bannerImg", "profileImg", "recipientImg"];
+    let paymentsData = [];
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function setNote(msg) {
+      const el = document.getElementById("statusNote");
+      if (el) el.textContent = msg || "";
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      if (sessionStorage.getItem("nongwa_admin_auth") === "true") {
+        openDashboard();
+      }
+    });
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const em = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const pw = document.getElementById("loginPass").value.trim();
+      if (em === AUTH_EMAIL.toLowerCase() && pw === AUTH_PASS) {
+        sessionStorage.setItem("nongwa_admin_auth", "true");
+        openDashboard();
+      } else {
+        document.getElementById("loginErr").style.display = "block";
+      }
+    }
+
+    function handleLogout() {
+      sessionStorage.removeItem("nongwa_admin_auth");
+      location.reload();
+    }
+
+    async function openDashboard() {
+      document.getElementById("loginCard").classList.add("hidden");
+      document.getElementById("adminDashboard").classList.remove("hidden");
+      setNote("กำลังโหลดข้อมูล...");
+
+      let data = { ...DEFAULTS };
+      try {
+        const localRaw = localStorage.getItem(STORAGE_KEY);
+        if (localRaw) data = { ...data, ...JSON.parse(localRaw) };
+      } catch (e) {}
+
+      if (db) {
+        try {
+          const snap = await db.collection(DB_COLLECTION).doc("main").get();
+          if (snap.exists) data = { ...data, ...snap.data() };
+        } catch (e) {}
+      }
+
+      fillForm(data);
+      setNote("พร้อมแก้ไขข้อมูลทุกส่วนค่ะ");
+    }
+
+    function fillForm(d) {
+      document.getElementById("shopNameInput").value = d.shopName || DEFAULTS.shopName;
+      document.getElementById("musicUrlInput").value = d.musicUrl || DEFAULTS.musicUrl;
+      document.getElementById("recipientTitleInput").value = d.recipientTitle || DEFAULTS.recipientTitle;
+      document.getElementById("paymentHeadingInput").value = d.paymentHeading || DEFAULTS.paymentHeading;
+      document.getElementById("noteTitleInput").value = d.noteTitle || DEFAULTS.noteTitle;
+      document.getElementById("decoratedNoteInput").value = d.decoratedNote || DEFAULTS.decoratedNote;
+      document.getElementById("copyNoteLabelInput").value = d.copyNoteLabel || DEFAULTS.copyNoteLabel;
+      document.getElementById("copyNoteValueInput").value = d.copyNoteValue || DEFAULTS.copyNoteValue;
+
+      IMAGE_KEYS.forEach(k => {
+        const val = d[k] || DEFAULTS[k];
+        document.getElementById(k + "Input").value = val;
+        document.getElementById("prev_" + k).src = val;
+      });
+
+      paymentsData = (Array.isArray(d.payments) && d.payments.length > 0)
+        ? d.payments.map((p, idx) => ({
+            id: p.id || ("pay_" + idx),
+            label: p.label || "",
+            type: p.type === "wallet" ? "wallet" : "bank",
+            displayLabel: p.displayLabel || "",
+            copyNumber: p.copyNumber || ""
+          }))
+        : DEFAULTS.payments.map(p => ({ ...p }));
+
+      renderPaymentsEditor();
+    }
+
+    function resetDefaults() {
+      if (!confirm("รีเซ็ตกลับเป็นค่าเริ่มต้นใช่ไหมคะ?")) return;
+      fillForm(DEFAULTS);
+      setNote("รีเซ็ตในฟอร์มแล้ว กด 'บันทึกข้อมูลทั้งหมด ♡' เพื่อยืนยันค่ะ");
+    }
+
+    function onUrlInput(key, val) {
+      const clean = (val || "").trim() || DEFAULTS[key];
+      document.getElementById("prev_" + key).src = clean;
+    }
+
+    function readRawDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const fr = new FileReader();
+        fr.onload = ev => resolve(ev.target.result);
+        fr.onerror = () => reject(new Error("อ่านไฟล์ไม่สำเร็จ"));
+        fr.readAsDataURL(file);
+      });
+    }
+
+    async function fitImageSafe(file, maxSide = 640, maxBytes = 135000) {
+      const raw = await readRawDataUrl(file);
+      if (new Blob([raw]).size <= maxBytes) return raw;
+
+      const keepAlpha = file.type === "image/png" || file.type === "image/webp" || file.type === "image/gif";
+      return new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => {
+          let w = img.naturalWidth || maxSide;
+          let h = img.naturalHeight || maxSide;
+          if (Math.max(w, h) > maxSide) {
+            if (w >= h) {
+              h = Math.max(1, Math.round((h * maxSide) / w));
+              w = maxSide;
+            } else {
+              w = Math.max(1, Math.round((w * maxSide) / h));
+              h = maxSide;
+            }
+          }
+          const canvas = document.createElement("canvas");
+          const ctx = canvas.getContext("2d");
+          let out = raw;
+          let q = 0.78;
+          for (let i = 0; i < 12; i++) {
+            canvas.width = w;
+            canvas.height = h;
+            ctx.clearRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            out = keepAlpha ? canvas.toDataURL("image/png") : canvas.toDataURL("image/jpeg", q);
+            if (new Blob([out]).size <= maxBytes) break;
+            if (!keepAlpha && q > 0.35) {
+              q -= 0.1;
+            } else {
+              w = Math.max(200, Math.round(w * 0.76));
+              h = Math.max(200, Math.round(h * 0.76));
+              q = 0.68;
+            }
+          }
+          resolve(out);
+        };
+        img.onerror = () => resolve(raw);
+        img.src = raw;
+      });
+    }
+
+    async function onPickImage(e, key) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      setNote("กำลังเตรียมรูปภาพ...");
+      const result = await fitImageSafe(file, 640, 135000);
+      document.getElementById(key + "Input").value = result;
+      document.getElementById("prev_" + key).src = result;
+      setNote("เลือกรูปแล้ว กด 'บันทึกข้อมูลทั้งหมด ♡'");
+      e.target.value = "";
+    }
+
+    function renderPaymentsEditor() {
+      const box = document.getElementById("paymentsEditor");
+      box.innerHTML = paymentsData.map((p, idx) => `
+        <div class="sub-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="font-size:12.5px; font-weight:700;">ช่องทางที่ ${idx + 1}</span>
+            ${paymentsData.length > 1 ? `<button type="button" class="btn-del" onclick="removePaymentOption(${idx})">ลบ</button>` : ""}
+          </div>
+          <label class="field-label">ชื่อปุ่ม</label>
+          <input type="text" class="input-box" value="${escapeHtml(p.label)}" oninput="paymentsData[${idx}].label = this.value">
+          <label class="field-label">ไอคอน (bank / wallet)</label>
+          <select class="input-box" onchange="paymentsData[${idx}].type = this.value">
+            <option value="bank" ${p.type === "bank" ? "selected" : ""}>ธนาคาร (bank)</option>
+            <option value="wallet" ${p.type === "wallet" ? "selected" : ""}>วอเลต (wallet)</option>
+          </select>
+          <label class="field-label">ข้อความที่แสดงเมื่อแตะ</label>
+          <input type="text" class="input-box" value="${escapeHtml(p.displayLabel)}" oninput="paymentsData[${idx}].displayLabel = this.value">
+          <label class="field-label">เลขที่คัดลอกจริง</label>
+          <input type="text" class="input-box" style="margin-bottom:0;" value="${escapeHtml(p.copyNumber)}" oninput="paymentsData[${idx}].copyNumber = this.value">
+        </div>
+      `).join("");
+    }
+
+    function addPaymentOption() {
+      paymentsData.push({
+        id: "pay_" + Date.now(),
+        label: "ช่องทางใหม่",
+        type: "bank",
+        displayLabel: "",
+        copyNumber: ""
+      });
+      renderPaymentsEditor();
+    }
+
+    function removePaymentOption(idx) {
+      paymentsData.splice(idx, 1);
+      renderPaymentsEditor();
+    }
+
+    async function saveAll() {
+      const btn = document.getElementById("saveBtn");
+      btn.disabled = true;
+      btn.textContent = "กำลังบันทึก... ⏳";
+      setNote("กำลังบันทึกข้อมูล...");
+
+      const payload = {
+        shopName: document.getElementById("shopNameInput").value.trim() || DEFAULTS.shopName,
+        musicUrl: document.getElementById("musicUrlInput").value.trim() || DEFAULTS.musicUrl,
+        bannerImg: document.getElementById("bannerImgInput").value.trim() || DEFAULTS.bannerImg,
+        profileImg: document.getElementById("profileImgInput").value.trim() || DEFAULTS.profileImg,
+        recipientTitle: document.getElementById("recipientTitleInput").value.trim() || DEFAULTS.recipientTitle,
+        recipientImg: document.getElementById("recipientImgInput").value.trim() || DEFAULTS.recipientImg,
+        paymentHeading: document.getElementById("paymentHeadingInput").value.trim() || DEFAULTS.paymentHeading,
+        payments: paymentsData.map((p, idx) => ({
+          id: p.id || ("pay_" + idx),
+          label: (p.label || "").trim() || ("ช่องทาง " + (idx + 1)),
+          type: p.type === "wallet" ? "wallet" : "bank",
+          displayLabel: (p.displayLabel || "").trim(),
+          copyNumber: (p.copyNumber || "").trim()
+        })),
+        noteTitle: document.getElementById("noteTitleInput").value.trim() || DEFAULTS.noteTitle,
+        decoratedNote: document.getElementById("decoratedNoteInput").value,
+        copyNoteLabel: document.getElementById("copyNoteLabelInput").value.trim() || DEFAULTS.copyNoteLabel,
+        copyNoteValue: document.getElementById("copyNoteValueInput").value.trim() || DEFAULTS.copyNoteValue
+      };
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        if (db) {
+          await db.collection(DB_COLLECTION).doc("main").set(payload, { merge: true });
+        }
+        setNote("บันทึกข้อมูลสำเร็จแล้วค่ะ ♡");
+        alert("บันทึกข้อมูลสำเร็จแล้วค่ะ! ♡");
+      } catch (err) {
+        console.error(err);
+        setNote("บันทึกในเครื่องสำเร็จ แต่คลาวด์ขัดข้อง: " + (err.message || ""));
+        alert("บันทึกในเครื่องสำเร็จแล้วค่ะ (หากเปิดคนละเครื่องให้เช็ก Firestore Rules)");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "บันทึกข้อมูลทั้งหมด ♡";
+      }
+    }
+  </script>
+</body>
+</html>
